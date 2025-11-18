@@ -1,0 +1,20 @@
+import sqlite3
+
+
+
+def authenticate_user(email, password):
+    conn=sqlite3.connect("my_medicalshop.db")
+    cursor=conn.cursor()
+
+    cursor.execute(
+        '''
+        SELECT * FROM User WHERE email=? AND password=?
+        ''',
+        (email, password)
+    )
+
+    user=cursor.fetchone()
+    conn.close()
+
+
+    return user
